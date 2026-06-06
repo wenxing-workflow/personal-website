@@ -1,0 +1,11 @@
+# Netlify build config. (Vercel auto-detects Vite and ignores this file.)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback so client-side routes (/research, /teaching, /contacts) resolve
+# on direct load and refresh. Also lives in public/_redirects as a backup.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

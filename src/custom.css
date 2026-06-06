@@ -1,0 +1,244 @@
+/* Academic-site additions on top of the reused index.css.
+   Keeps the original stylesheet untouched. */
+
+/* CSS-driven marquee track (compositor thread, no main-thread rAF) */
+.logoloop__track--css {
+  animation-name: logoloop-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.logoloop:hover .logoloop__track--css,
+body.is-scrolling .logoloop__track--css {
+  animation-play-state: paused;
+}
+
+/* Drop the per-frame backdrop blur on the fixed dock + language toggle.
+   backdrop-filter re-samples the scrolling content every frame, which is the
+   main scroll-jank cost on long pages. A near-opaque solid keeps the look. */
+.dock-panel {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: #fffffff2 !important;
+}
+.lang-toggle {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #fffffff2;
+}
+@keyframes logoloop-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logoloop__track--css { animation: none; }
+}
+
+/* Language toggle (top-right) */
+.lang-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffffcc;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  box-shadow: 0 4px 16px #00000014;
+}
+.lang-toggle button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.15rem 0.35rem;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.lang-toggle button.active {
+  color: var(--accent-color);
+}
+.lang-sep {
+  color: #ccc;
+}
+
+/* Google Scholar citation highlight (replaces the GitHub calendar) */
+.scholar-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  border-radius: 1.5rem;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 10px 40px #00000012;
+  text-align: center;
+}
+.scholar-number {
+  font-family: Europa, Inter, sans-serif;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-color);
+}
+.scholar-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.scholar-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+.scholar-link {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Paper hero image (首图) at the top of the modal */
+.modal-hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid #ececec;
+  display: block;
+}
+
+/* Paper card extras */
+.paper-venue {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-top: 0.5rem;
+}
+.paper-authors {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+.jmp-badge {
+  display: inline-block;
+  background: var(--heading-color);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.project-card.jmp {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.modal-venue {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 0.25rem;
+}
+.modal-authors {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+.modal-presented {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.modal-presented strong {
+  color: var(--heading-color);
+}
+
+/* Teaching page lists */
+.teach-block {
+  background: var(--card-bg);
+  border-radius: 1.25rem;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 10px 40px #0000000a;
+  margin-bottom: 2rem;
+}
+.teach-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #eee;
+}
+.teach-row:last-child {
+  border-bottom: none;
+}
+.teach-row .teach-when {
+  color: var(--text-secondary);
+  font-style: italic;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.interest-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.interest-pill {
+  border: 2px solid var(--heading-color);
+  color: var(--heading-color);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* References card on contact page */
+.reference-card {
+  background: var(--card-bg);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 40px #0000000a;
+  margin-top: 2rem;
+}
+.reference-name {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+.reference-role {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Research-interests block on the About page */
+.interests-block {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1rem 1.5rem;
+  max-width: 820px;
+  margin: 2.5rem auto 0;
+}
+.interests-key {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+.interests-val {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+@media (max-width: 640px) {
+  .interests-block { grid-template-columns: 1fr; gap: 0.25rem 0; }
+  .interests-key { margin-top: 1rem; }
+}
