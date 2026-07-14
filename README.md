@@ -21,10 +21,9 @@ npm run build    # production build into dist/
   Published / Under Review / Working Papers / In Progress) with click-through
   modals, the **Attention Waveform JMP** highlighted, Google Scholar citation
   block, technical-skills marquee.
-- **Teaching & Talks** (`/teaching`) — teaching interests, TA roles, invited
-  talks, service.
-- **Contact** (`/contacts`) — `mailto` contact form, social links (Scholar /
-  Email / LinkedIn), References.
+- **Teaching & Talks** (`/teaching`) — teaching philosophy, six expandable
+  course modules, TA roles, invited talks, service, and the full teaching statement.
+- **Contact** (`/contacts`) — `mailto` contact form, social links, and references.
 
 ## Bilingual
 
@@ -39,14 +38,15 @@ Everything lives in `src/data/` — `profile.js` (name, intro, hero, socials,
 scholar), `education.js`, `research.js` (papers, awards, skills), `teaching.js`,
 `contact.js` (references). All bilingual.
 
-## Still to fill in (marked `TODO` / placeholder)
+## Materials and remaining customization
 
 - **Photo** — `public/assets/she-ulqQI8fR.png` (hero) and the lanyard card are
   still the original placeholder illustration. Drop in your own photo.
-- **Links** — your Google Scholar and LinkedIn URLs in `profile.js`; per-paper
-  arXiv/SSRN/PDF links in `research.js` (only the LAK '25 arXiv link is filled).
-- **CV** — `public/cv.pdf` is a copy of `Cv/CV_EN.pdf`; replace if you want a
-  combined or updated version.
+- **Links** — the current Scholar button opens an author search. Replace it with
+  the exact profile URL in `profile.js` when available.
+- **PDFs** — CV, research statement, teaching statement, and three paper PDFs
+  live under `public/materials/`. Keep the filenames when updating them so the
+  existing links continue to work.
 
 ## Notes
 

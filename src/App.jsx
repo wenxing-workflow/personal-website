@@ -1,12 +1,13 @@
-import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Routes, Route, useLocation, Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import Dock from "./components/Dock.jsx";
 import { LanguageToggle, useLang } from "./i18n.jsx";
 import Home from "./pages/Home.jsx";
 import Research from "./pages/Research.jsx";
 import Teaching from "./pages/Teaching.jsx";
 import Contacts from "./pages/Contacts.jsx";
+import Honors from "./pages/Honors.jsx";
+import { Menu, X } from "lucide-react";
 
 // Subtle fade + slide between routes.
 const pageVariants = {
@@ -32,11 +33,13 @@ function Page({ children }) {
 export default function App() {
   const location = useLocation();
   const { t } = useLang();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Start every page at the top (react-router keeps the prior scroll position
   // otherwise, which made Research open part-way down).
   useEffect(() => {
     window.scrollTo(0, 0);
+    setMenuOpen(false);
   }, [location.pathname]);
 
   // Freeze the skill marquees while the user is actively scrolling: an animating
@@ -72,7 +75,20 @@ export default function App() {
         <div style={{ position: "fixed", inset: 0, zIndex: -1, background: "var(--bg-color)" }} />
       )}
 
-      <LanguageToggle />
+      <header className="site-header">
+        <div className="container site-nav">
+          <Link className="site-brand" to="/"><span>WM</span><div>Wenxing Ma<small>Quantitative Marketing</small></div></Link>
+          <button className="mobile-menu-button" aria-label={t({ en: "Toggle menu", zh: "打开或关闭菜单" })} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X /> : <Menu />}</button>
+          <nav className={menuOpen ? "mobile-open" : ""} aria-label="Main navigation">
+            <Link className={location.pathname === "/" ? "active" : ""} to="/">{t({ en: "About", zh: "关于" })}</Link>
+            <Link className={location.pathname === "/research" ? "active" : ""} to="/research">{t({ en: "Research", zh: "研究" })}</Link>
+            <Link className={location.pathname === "/teaching" ? "active" : ""} to="/teaching">{t({ en: "Teaching", zh: "教学" })}</Link>
+            <Link className={location.pathname === "/honors" ? "active" : ""} to="/honors">{t({ en: "Honors", zh: "荣誉" })}</Link>
+            <Link className={location.pathname === "/contacts" ? "active" : ""} to="/contacts">{t({ en: "Contact", zh: "联系" })}</Link>
+          </nav>
+          <LanguageToggle />
+        </div>
+      </header>
 
       <main>
         <AnimatePresence mode="wait">
@@ -80,6 +96,7 @@ export default function App() {
             <Route path="/" element={<Page><Home /></Page>} />
             <Route path="/research" element={<Page><Research /></Page>} />
             <Route path="/teaching" element={<Page><Teaching /></Page>} />
+            <Route path="/honors" element={<Page><Honors /></Page>} />
             <Route path="/contacts" element={<Page><Contacts /></Page>} />
             <Route path="*" element={<Page><Home /></Page>} />
           </Routes>
@@ -92,7 +109,6 @@ export default function App() {
         </p>
       </footer>
 
-      <Dock />
     </>
   );
 }

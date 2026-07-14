@@ -5,6 +5,9 @@ node_modules/
 dist/
 dist-ssr/
 
+# scratch: raw PDFs / hi-res exports used to extract paper figures
+tmp/
+
 # logs
 *.log
 npm-debug.log*

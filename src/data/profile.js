@@ -13,8 +13,8 @@ export const profile = {
 
   // 2–3 sentence research statement, condensed from the CV's research interests.
   intro: {
-    en: "I study where large language models meet marketing. My work combines LLMs (fine-tuning, in-context learning, and large-scale labeling), multimodal architectures, Bayesian and structural models, and causal inference to understand digital marketing, consumer attention and search, loyalty programs, and generative AI and human behavior.",
-    zh: "我的研究位于大语言模型与市场营销的交叉。方法上结合大语言模型（微调、上下文学习与大规模标注）、多模态架构、贝叶斯与结构化模型以及因果推断，研究数字营销、消费者注意力与搜索、忠诚度计划，以及生成式 AI 与人类行为。",
+    en: "I am a Ph.D. candidate in Quantitative Marketing. I study consumers in digital and AI-enabled markets. I combine Bayesian and structural modeling with machine learning and LLM-based methods to understand how consumers allocate attention, reveal preferences through search, respond to marketing incentives, and interact with AI systems.",
+    zh: "我是定量营销方向的博士候选人，研究数字市场与 AI 环境中的消费者。我结合贝叶斯模型、结构模型、机器学习与大模型方法，理解消费者如何分配注意力、通过搜索表达偏好、回应营销激励，以及与 AI 系统互动。",
   },
 
   // Curved hero word + corner labels
@@ -26,6 +26,8 @@ export const profile = {
   heroImage: "/assets/she-ulqQI8fR.png", // placeholder — swap for your photo
 
   cvUrl: "/cv.pdf",
+  researchStatementUrl: "/materials/research-statement.pdf",
+  teachingStatementUrl: "/materials/teaching-statement.pdf",
 };
 
 // Research interests block (About page)
@@ -47,18 +49,17 @@ export const researchInterests = [
 ];
 
 export const socials = [
-  { type: "scholar", label: "Google Scholar", url: "https://scholar.google.com/" }, // TODO: your Scholar URL
+  { type: "scholar", label: "Google Scholar", url: "https://scholar.google.com/scholar?q=%22Wenxing+Ma%22+marketing" },
   { type: "email", label: "Email", url: "mailto:mawx21@mails.tsinghua.edu.cn" },
-  { type: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/" }, // TODO: your LinkedIn URL
 ];
 
 // Google Scholar citation highlight (Research page)
 export const scholar = {
-  count: 178,
+  count: 195,
   label: { en: "Google Scholar citations", zh: "Google Scholar 引用" },
   sub: {
     en: "Driven mainly by the LAK '25 human–AI essay-scoring paper (May 2026).",
     zh: "主要来自 LAK '25 人机协同作文评分论文（2026 年 5 月）。",
   },
-  url: "https://scholar.google.com/", // TODO: your Scholar URL
+  url: "https://scholar.google.com/scholar?q=%22Wenxing+Ma%22+marketing",
 };
