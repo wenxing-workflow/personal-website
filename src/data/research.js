@@ -23,7 +23,7 @@ export const papers = [
       zh: "图 2. 快慢双过程作文评分框架。微调后的 LLM 生成共享隐层知识，轻量分类器快速输出数值评分，低置信度样本则进入较慢的文本生成路径以产生解释。来源：论文 PDF。",
     },
     title: "Human–AI Collaborative Essay Scoring: A Dual-Process Framework with LLMs",
-    authors: "Changrong Xiao, Wenxing Ma, Qingping Song, Sean Xin Xu, Kunpeng Zhang, Yutang Wang, Qi Fu",
+    authors: "Changrong Xiao, Wenxing Ma, Qingping Song, Sean Xin Xu, Kunpeng Zhang, Yufang Wang, Qi Fu",
     venue: {
       en: "Proceedings of the 15th International Learning Analytics and Knowledge Conference (LAK '25), 293–305, ACM",
       zh: "第 15 届国际学习分析与知识会议论文集（LAK '25），293–305，ACM",
