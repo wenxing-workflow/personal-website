@@ -2,7 +2,7 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import Reveal from "../components/Reveal.jsx";
 import { useLang } from "../i18n.jsx";
 import { papers } from "../data/research.js";
-import { profile, scholar } from "../data/profile.js";
+import { scholar } from "../data/profile.js";
 
 const streams = [
   {
@@ -152,12 +152,6 @@ export default function Research() {
         </section>
       </main>
 
-      <section className="research-foot">
-        <div className="container research-statement-foot">
-          <div><h2>{t({ en: "Full research program", zh: "完整研究计划" })}</h2><p>{t({ en: "The research statement connects these projects and describes the next stage of the agenda.", zh: "研究陈述说明这些项目之间的联系，并介绍下一阶段研究计划。" })}</p></div>
-          <a className="btn-tech-primary" href={profile.researchStatementUrl} target="_blank" rel="noreferrer">{t({ en: "Research statement", zh: "研究陈述" })}<ArrowUpRight size={15} /></a>
-        </div>
-      </section>
     </div>
   );
 }

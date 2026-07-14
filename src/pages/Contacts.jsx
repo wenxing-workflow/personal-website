@@ -36,17 +36,6 @@ export default function Contacts() {
             </div>
           </form>
 
-          {/* REFERENCES */}
-          <div className="reference-card">
-            <h3 className="subsection-title" style={{ marginBottom: "0.75rem" }}>{t(referencesHeading)}</h3>
-            {references.map((r, i) => (
-              <div key={i} style={{ marginBottom: i < references.length - 1 ? "1rem" : 0 }}>
-                <div className="reference-name">{r.name}</div>
-                <div className="reference-role">{t(r.role)}</div>
-                <a className="scholar-link" href={`mailto:${r.email}`} style={{ fontSize: "0.85rem" }}>{r.email}</a>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="contacts-text-section">
@@ -56,6 +45,18 @@ export default function Contacts() {
           <p className="contacts-description">{t(contactText.description)}</p>
         </div>
       </div>
+
+      <section className="references-section">
+        <div className="references-heading-row"><h2>{t(referencesHeading)}</h2><span>03</span></div>
+        <div className="reference-list">{references.map((r, i) => (
+          <article className="reference-card" key={r.email}>
+            <span className="reference-index">0{i + 1}</span>
+            <div className="reference-name">{r.name}</div>
+            <div className="reference-role">{t(r.role)}</div>
+            <a className="scholar-link" href={`mailto:${r.email}`}>{r.email}</a>
+          </article>
+        ))}</div>
+      </section>
     </div>
   );
 }

@@ -18,6 +18,22 @@ export const references = [
     },
     email: "sunyc@sem.tsinghua.edu.cn",
   },
+  {
+    name: "Xiaojing Dong",
+    role: {
+      en: "Professor, Marketing and Business Analytics, Leavey School of Business, Santa Clara University",
+      zh: "教授、市场营销与商业分析，圣塔克拉拉大学利维商学院",
+    },
+    email: "xdong1@scu.edu",
+  },
+  {
+    name: "Chunhua Wu",
+    role: {
+      en: "Associate Professor and Chair, Marketing and Behavioural Science Division, UBC Sauder School of Business",
+      zh: "副教授、市场营销与行为科学系主任，英属哥伦比亚大学尚德商学院",
+    },
+    email: "chunhua.wu@sauder.ubc.ca",
+  },
 ];
 
 export const referencesHeading = { en: "References", zh: "推荐人" };

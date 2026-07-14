@@ -522,10 +522,6 @@ footer { border-top: 1px solid #d5e0e8; }
 .research-foot-grid p span { display: inline-block; min-width: 48px; color: #6bcde0; font-family: monospace; }
 .research-foot-grid a:not(.btn-tech-primary) { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 1rem; color: #70cddd; font-size: 0.78rem; font-weight: 700; }
 .research-foot-grid .btn-tech-primary { margin-top: 1.5rem; }
-.research-statement-foot { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
-.research-statement-foot h2 { color: #fff; font-size: 1.5rem; }
-.research-statement-foot p { max-width: 650px; margin-top: 0.6rem; color: #9eb0bd; font-size: 0.88rem; }
-.research-statement-foot .btn-tech-primary { flex: 0 0 auto; }
 
 /* Honors page */
 .honors-page { padding-top: 6rem; padding-bottom: 8rem; }
@@ -562,7 +558,6 @@ footer { border-top: 1px solid #d5e0e8; }
   .pipeline-marker { left: 4px; width: 56px; height: 56px; }
   .pipeline-status { position: static; display: inline-block; margin-top: 1rem; }
   .research-foot-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .research-statement-foot { align-items: flex-start; flex-direction: column; }
   .paper-display.has-image { grid-template-columns: 1fr; gap: 1.25rem; }
   .paper-display img { max-height: 360px; }
 }
@@ -661,22 +656,31 @@ footer { border-top: 1px solid #d5e0e8; }
   .teaching-record { margin-top: 6rem; }
 }
 
-/* References card on contact page */
-.reference-card {
-  background: var(--card-bg);
-  border-radius: 1.25rem;
-  padding: 1.5rem 1.75rem;
-  box-shadow: 0 10px 40px #0000000a;
-  margin-top: 2rem;
-}
+/* References on contact page */
+.references-section { margin-top: 6rem; padding-bottom: 5rem; }
+.references-heading-row { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #aebfca; }
+.references-heading-row h2 { color: var(--heading-color); font-size: 1.55rem; }
+.references-heading-row > span { color: var(--accent-color); font: 700 0.72rem/1 monospace; }
+.reference-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.reference-card { display: flex; flex-direction: column; min-width: 0; min-height: 250px; margin: 0; padding: 1.55rem; background: var(--card-bg); border: 1px solid #d5e0e8; border-radius: 0; box-shadow: none; }
+.reference-index { align-self: flex-end; color: #9aacb8; font: 700 0.68rem/1 monospace; }
 .reference-name {
+  margin-top: 1.3rem;
   font-weight: 700;
+  font-size: 1.08rem;
   color: var(--heading-color);
 }
 .reference-role {
   font-size: 0.9rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  margin-top: 0.25rem;
+  margin-top: 0.55rem;
+}
+.reference-card .scholar-link { display: block; margin-top: auto; padding-top: 1.25rem; font-size: 0.82rem; overflow-wrap: anywhere; }
+
+@media (max-width: 850px) {
+  .reference-list { grid-template-columns: 1fr; }
+  .reference-card { min-height: 0; }
 }
 
 /* Research-interests block on the About page */
